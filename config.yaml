@@ -1,0 +1,47 @@
+# ============================================================
+# 면접 질문 추천 시스템 설정 파일
+# ============================================================
+
+paths:
+  data_dir: "data"
+  model_dir: "models"
+  interview_data: "data/merged_interview_category.xlsx"
+  interview_cluster_data: "data/merged_interview_category _cluster.xlsx"
+  stopwords: "data/korean_stopwords.txt"
+  svm_model: "models/best_svm_model.pkl"
+  tfidf_data_csv: "modeling/dataset_csv_file/dataset_csv_file/merge_data.csv"
+  target_csv: "modeling/dataset_csv_file/dataset_csv_file/merge_target.csv"
+
+preprocessing:
+  tfidf:
+    ngram_range: [1, 2]
+    max_df: 1.0
+    min_df: 1
+    lowercase: false
+    max_features: null  # null = 제한 없음, 숫자 지정 시 메모리 절약 가능
+  original_data_count: 1453  # 원본 데이터 수 (증강 전)
+
+model:
+  svm:
+    kernel: "linear"
+    C: 10
+    random_state: 42
+  top_n: 10  # 상위 유사 질문 개수
+
+categories:
+  - "데이터 분석가"
+  - "데이터 사이언티스트"
+  - "데이터 엔지니어"
+  - "백엔드"
+  - "프론트엔드"
+
+back_translation:
+  model_name: "facebook/mbart-large-50-many-to-many-mmt"
+  source_lang: "ko_KR"
+  pivot_lang: "en_XX"
+  batch_size: 8
+  max_length: 128
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s [%(levelname)s] %(name)s: %(message)s"

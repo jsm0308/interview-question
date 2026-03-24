@@ -1,0 +1,36 @@
+# 템플릿 및 포트폴리오 (push 제외)
+README_TEMPLATE.md
+portfolio_template.md
+PORTFOLIO.md
+directory.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# 가상환경
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# 대용량 파일 (GitHub 100MB 제한 초과)
+*.zip
+*.pkl
+**/merge_data.csv
